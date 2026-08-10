@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#5d4037" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="icons/fashion-assistant-icon.svg" />
+    <title>Fashion Assistant | Mix Match</title>
+    <link rel="stylesheet" href="styles.css" />
+    <style>
+      .mix-grid {
+        display: grid;
+        gap: 10px;
+      }
+      .mix-section {
+        display: grid;
+        gap: 10px;
+      }
+      .section-title-row {
+        margin-bottom: 6px;
+      }
+      .chip-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-bottom: 10px;
+      }
+      .chip-row .chip {
+        min-width: 72px;
+        padding: 10px 14px;
+      }
+      .carousel-row {
+        display: grid;
+        grid-template-columns: auto minmax(240px, 1fr) auto;
+        align-items: center;
+        gap: 10px;
+      }
+      .carousel-row .card-row {
+        display: grid;
+        grid-template-columns: 1fr;
+        justify-items: center;
+        gap: 0;
+        transition: transform 260ms ease, opacity 260ms ease;
+      }
+      .carousel-row .product-card {
+        width: min(100%, 360px);
+      }
+      .nav-btn {
+        width: 38px;
+        height: 38px;
+        border-radius: 50%;
+        border: none;
+        background: #f3f1ee;
+        color: #222;
+        font-size: 1.1rem;
+        cursor: pointer;
+        display: grid;
+        place-items: center;
+      }
+      .nav-btn:hover {
+        background: #e7e3df;
+      }
+      .product-card {
+        min-height: 200px;
+        padding: 0;
+      }
+      .product-media {
+        min-height: 200px;
+        background-size: contain !important;
+        background-position: center center !important;
+        background-repeat: no-repeat !important;
+        border-radius: 24px;
+        background-color: #f7f4ef;
+      }
+      .product-card h3,
+      .product-card p {
+        margin: 0;
+        padding: 0 10px 10px;
+      }
+      .product-card h3 {
+        font-size: 0.95rem;
+      }
+      .product-card p {
+        font-size: 0.82rem;
+        color: #6f6f6f;
+      }
+      .mix-section + .mix-section {
+        margin-top: 8px;
+      }
+      @media (max-width: 720px) {
+        .product-card {
+          min-height: 180px;
+        }
+        .product-media {
+          min-height: 180px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="topbar">
+        <a class="brand" href="index.html">Fashion Assistant</a>
+        <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+        <nav class="nav-links" aria-label="Primary navigation">
+          <a href="index.html">Home</a>
+          <a href="mix-match.html" aria-current="page">Mix & Match</a>
+          <a href="style-finder.html">Style Finder</a>
+          <a href="head-to-toe.html">Head to Toe</a>
+          <a href="occasion-filter.html">Occasion Filter</a>
+        </nav>
+      </header>
+
+      <main>
+        <section class="content-card">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Pairing Studio</p>
+              <h1>Mix your perfect match.</h1>
+            </div>
+          </div>
+
+          <div class="mix-grid">
+            <section class="mix-section">
+              <div class="section-title-row">
+                <h2>Top Picks</h2>
+              </div>
+              <div class="chip-row" role="toolbar" aria-label="Filter top options">
+                <button class="chip active" data-filter="All">All</button>
+                <button class="chip" data-filter="T-Shirt">T-Shirt</button>
+                <button class="chip" data-filter="Shirt">Shirt</button>
+                <button class="chip" data-filter="Hoodie">Hoodie</button>
+                <button class="chip" data-filter="Sweater">Sweater</button>
+              </div>
+              <div class="carousel-row">
+                <button class="nav-btn top-prev" type="button" aria-label="Previous top">←</button>
+                <div class="card-row top-card-row">
+                  <article class="product-card">
+                    <div class="product-media"></div>
+                    <h3>Top item</h3>
+                    <p>Category</p>
+                  </article>
+                </div>
+                <button class="nav-btn top-next" type="button" aria-label="Next top">→</button>
+              </div>
+            </section>
+
+            <section class="mix-section">
+              <div class="section-title-row">
+                <h2>Bottom Picks</h2>
+              </div>
+              <div class="chip-row" role="toolbar" aria-label="Filter bottom options">
+                <button class="chip active" data-filter="All">All</button>
+                <button class="chip" data-filter="Jeans">Jeans</button>
+                <button class="chip" data-filter="Pants">Pants</button>
+                <button class="chip" data-filter="Shorts">Shorts</button>
+              </div>
+              <div class="carousel-row">
+                <button class="nav-btn bottom-prev" type="button" aria-label="Previous bottom">←</button>
+                <div class="card-row bottom-card-row">
+                  <article class="product-card">
+                    <div class="product-media"></div>
+                    <h3>Bottom item</h3>
+                    <p>Category</p>
+                  </article>
+                </div>
+                <button class="nav-btn bottom-next" type="button" aria-label="Next bottom">→</button>
+              </div>
+            </section>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script type="module" src="js/app.js"></script>
+  </body>
+</html>

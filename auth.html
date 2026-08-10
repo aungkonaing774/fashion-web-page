@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#5d4037" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="icons/fashion-assistant-icon.svg" />
+    <title>Fashion Assistant | Auth</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="topbar">
+        <a class="brand" href="index.html">Fashion Assistant</a>
+        <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+        <nav class="nav-links" aria-label="Primary navigation">
+          <a href="index.html">Home</a>
+          <a href="mix-match.html">Mix & Match</a>
+          <a href="style-finder.html">Style Finder</a>
+          <a href="head-to-toe.html">Head to Toe</a>
+          <a href="occasion-filter.html">Occasion Filter</a>
+        </nav>
+      </header>
+
+      <main class="auth-shell">
+        <section class="auth-card">
+          <div class="auth-intro">
+            <p class="eyebrow">Welcome</p>
+            <h1>Style your day with ease.</h1>
+            <p>Sign in to save outfits, or continue as a guest to explore instantly.</p>
+          </div>
+
+          <div class="auth-toggle" role="tablist" aria-label="Auth mode">
+            <button class="auth-toggle-btn active" type="button" data-mode="login">Login</button>
+            <button class="auth-toggle-btn" type="button" data-mode="register">Register</button>
+          </div>
+
+          <div class="auth-panels">
+            <form id="login-form" class="form-card auth-form" novalidate>
+              <h2>Login</h2>
+              <label>
+                Email
+                <input type="email" placeholder="name@email.com" required />
+              </label>
+              <label>
+                Password
+                <input type="password" placeholder="••••••••" required />
+              </label>
+              <button class="primary-btn" type="submit">Continue</button>
+            </form>
+
+            <form id="register-form" class="form-card auth-form hidden" novalidate>
+              <h2>Create account</h2>
+              <label>
+                Name
+                <input type="text" placeholder="Ava" required />
+              </label>
+              <label>
+                Email
+                <input type="email" placeholder="ava@email.com" required />
+              </label>
+              <fieldset class="gender-group">
+                <legend>Gender</legend>
+                <label><input type="radio" name="gender" value="Men" /> Men</label>
+                <label><input type="radio" name="gender" value="Women" checked /> Women</label>
+              </fieldset>
+              <button class="primary-btn" type="submit">Register</button>
+            </form>
+          </div>
+
+          <div class="guest-row">
+            <button class="ghost-btn guest-open" type="button">Continue as Guest</button>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div class="modal-backdrop guest-modal" aria-hidden="true">
+      <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="guest-modal-title">
+        <button class="modal-close guest-close" type="button" aria-label="Close">×</button>
+        <h3 id="guest-modal-title">Choose your style lane</h3>
+        <p>Select a default gender to begin browsing.</p>
+        <div class="gender-group modal-gender">
+          <label><input type="radio" name="guest-gender" value="Men" /> Men</label>
+          <label><input type="radio" name="guest-gender" value="Women" checked /> Women</label>
+        </div>
+        <a class="primary-btn" href="index.html">Enter as Guest</a>
+      </div>
+    </div>
+
+    <script type="module" src="js/app.js"></script>
+  </body>
+</html>

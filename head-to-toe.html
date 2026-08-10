@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#5d4037" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="icons/fashion-assistant-icon.svg" />
+    <title>Fashion Assistant | Head to Toe</title>
+    <link rel="stylesheet" href="styles.css" />
+    <style>
+      .section-heading {
+        gap: 1.5rem;
+      }
+      .gallery-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(260px, 1fr));
+        gap: 10px;
+        align-items: stretch;
+        margin-top: 1.8rem;
+      }
+      .outfit-card {
+        display: flex;
+        flex-direction: column;
+        gap: 0.6rem;
+        min-height: auto;
+        transition: transform 220ms ease, box-shadow 220ms ease;
+      }
+      .outfit-card:hover {
+        transform: translateY(-4px);
+      }
+      .outfit-media {
+        min-height: 220px;
+        aspect-ratio: 3 / 4;
+        border-radius: 28px;
+        background-size: contain !important;
+        background-position: center center !important;
+        background-repeat: no-repeat !important;
+        background-color: #f7f4ef;
+      }
+      .outfit-card h3,
+      .outfit-card p {
+        margin: 0;
+      }
+      .breakdown-modal {
+        background: rgba(12, 12, 12, 0.82);
+        padding: 20px;
+      }
+      .breakdown-card {
+        width: min(100%, 96vw);
+        max-width: 980px;
+        padding: 22px;
+        border-radius: 28px;
+        position: relative;
+        transform: translateY(18px) scale(0.98);
+        opacity: 0;
+        transition: transform 240ms ease, opacity 240ms ease;
+      }
+      .modal-backdrop.active .breakdown-card {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+      }
+      .breakdown-model {
+        min-height: 60vh;
+        border-radius: 26px;
+        background-repeat: no-repeat !important;
+        background-size: contain !important;
+        background-position: center center !important;
+        box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.04);
+      }
+      .breakdown-close {
+        position: absolute;
+        top: 16px;
+        right: 16px;
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        font-size: 1.2rem;
+        line-height: 1;
+      }
+      @media (max-width: 860px) {
+        .gallery-grid {
+          grid-template-columns: 1fr;
+        }
+        .outfit-card {
+          min-height: auto;
+        }
+        .outfit-media {
+          min-height: 320px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="topbar">
+        <a class="brand" href="index.html">Fashion Assistant</a>
+        <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+        <nav class="nav-links" aria-label="Primary navigation">
+          <a href="index.html">Home</a>
+          <a href="mix-match.html">Mix & Match</a>
+          <a href="style-finder.html">Style Finder</a>
+          <a href="head-to-toe.html" aria-current="page">Head to Toe</a>
+          <a href="occasion-filter.html">Occasion Filter</a>
+        </nav>
+      </header>
+
+      <main>
+        <section class="content-card">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Full Looks</p>
+              <h1>Build head-to-toe outfits.</h1>
+            </div>
+            <div class="selector-pill">
+              <label for="style-select">Style</label>
+              <select id="style-select">
+                <option>Casual</option>
+                <option>Minimalist</option>
+                <option>Elegant</option>
+                <option>Old Money</option>
+                <option>Y2K</option>
+                <option>Streetwear</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="gallery-grid">
+            <article class="outfit-card">
+              <div class="outfit-media"></div>
+              <h3>Casual Linen Set</h3>
+              <p>Soft layers and easy tones</p>
+            </article>
+            <article class="outfit-card">
+              <div class="outfit-media alt"></div>
+              <h3>Minimal Black Edit</h3>
+              <p>Sharp shape and calm contrast</p>
+            </article>
+            <article class="outfit-card">
+              <div class="outfit-media accent"></div>
+              <h3>Smart Weekend Look</h3>
+              <p>Structured and elevated</p>
+            </article>
+            <article class="outfit-card">
+              <div class="outfit-media warm"></div>
+              <h3>Evening Neutral Glow</h3>
+              <p>Polished for late plans</p>
+            </article>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div class="modal-backdrop breakdown-modal" aria-hidden="true">
+      <div class="modal-card breakdown-card" role="dialog" aria-modal="true" aria-labelledby="breakdown-title">
+        <button class="modal-close breakdown-close" type="button" aria-label="Close">×</button>
+        <h3 id="breakdown-title">Look Preview</h3>
+        <div class="breakdown-layout">
+          <div class="breakdown-model"></div>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="js/app.js"></script>
+  </body>
+</html>

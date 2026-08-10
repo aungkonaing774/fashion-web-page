@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#5d4037" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="icons/fashion-assistant-icon.svg" />
+    <title>Fashion Assistant | Home</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="topbar">
+        <a class="brand" href="index.html">Fashion Assistant</a>
+        <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+        <nav class="nav-links" aria-label="Primary navigation">
+          <a href="index.html" aria-current="page">Home</a>
+          <a href="mix-match.html">Mix & Match</a>
+          <a href="style-finder.html">Style Finder</a>
+          <a href="head-to-toe.html">Head to Toe</a>
+          <a href="occasion-filter.html">Occasion Filter</a>
+        </nav>
+      </header>
+
+      <main>
+        <section class="hero-card">
+          <p class="eyebrow">Daily Edit</p>
+          <h1 id="welcome-heading">Welcome back</h1>
+          <p>Your closet feels lighter today. Build polished looks with calm, minimalist guidance.</p>
+          <div class="hero-actions">
+            <a class="primary-btn" href="mix-match.html">Start Mixing</a>
+            <a class="ghost-btn" href="style-finder.html">Take the Quiz</a>
+          </div>
+        </section>
+
+        <section class="page-grid">
+          <article class="mini-card">
+            <h2>Mix & Match</h2>
+            <p>Swipe through top and bottom pairings with a compact, calm layout.</p>
+            <a href="mix-match.html">Open</a>
+          </article>
+          <article class="mini-card">
+            <h2>Style Finder</h2>
+            <p>Answer a seven-question quiz to discover your signature vibe.</p>
+            <a href="style-finder.html">Open</a>
+          </article>
+          <article class="mini-card">
+            <h2>Head to Toe</h2>
+            <p>Browse complete outfits and inspect each piece in a breakdown view.</p>
+            <a href="head-to-toe.html">Open</a>
+          </article>
+          <article class="mini-card">
+            <h2>Occasion Filter</h2>
+            <p>Move from office polish to weekend ease in one tap.</p>
+            <a href="occasion-filter.html">Open</a>
+          </article>
+        </section>
+      </main>
+    </div>
+
+    <script type="module" src="js/app.js"></script>
+  </body>
+</html>

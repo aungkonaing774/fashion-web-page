@@ -1,0 +1,19 @@
+{
+  "name": "Fashion Assistant",
+  "short_name": "Fashion",
+  "description": "Discover outfit ideas, style recommendations, and looks for every occasion.",
+  "id": "./",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f7f2ed",
+  "theme_color": "#5d4037",
+  "icons": [
+    {
+      "src": "icons/fashion-assistant-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

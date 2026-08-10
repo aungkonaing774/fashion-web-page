@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#5d4037" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="icons/fashion-assistant-icon.svg" />
+    <title>Fashion Assistant | Style Finder</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="topbar">
+        <a class="brand" href="index.html">Fashion Assistant</a>
+        <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+        <nav class="nav-links" aria-label="Primary navigation">
+          <a href="index.html">Home</a>
+          <a href="mix-match.html">Mix & Match</a>
+          <a href="style-finder.html" aria-current="page">Style Finder</a>
+          <a href="head-to-toe.html">Head to Toe</a>
+          <a href="occasion-filter.html">Occasion Filter</a>
+        </nav>
+      </header>
+
+      <main>
+        <section class="content-card quiz-card">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Style Quiz</p>
+              <h1>Find the mood that fits you.</h1>
+            </div>
+          </div>
+
+          <form class="quiz-form" id="quiz-form">
+            <div class="question-card">
+              <h2>1. What is the most important thing when choosing an outfit?</h2>
+              <div class="option-list">
+                <label><input type="radio" name="q1" value="A" /> Comfort and freedom of movement</label>
+                <label><input type="radio" name="q1" value="B" /> Looking classy and expensive</label>
+                <label><input type="radio" name="q1" value="C" /> Following trends and creating a unique look</label>
+                <label><input type="radio" name="q1" value="D" /> Keeping it simple but stylish</label>
+              </div>
+            </div>
+            <div class="question-card">
+              <h2>2. Which colors do you prefer wearing?</h2>
+              <div class="option-list">
+                <label><input type="radio" name="q2" value="A" /> Black, white, gray, beige, and neutral tones</label>
+                <label><input type="radio" name="q2" value="B" /> Cream, brown, navy, and dark green</label>
+                <label><input type="radio" name="q2" value="C" /> Pink, blue, silver, and bright colors</label>
+                <label><input type="radio" name="q2" value="D" /> Any colors as long as they match well</label>
+              </div>
+            </div>
+            <div class="question-card">
+              <h2>3. What type of clothing fit do you prefer?</h2>
+              <div class="option-list">
+                <label><input type="radio" name="q3" value="A" /> Oversized and baggy clothes</label>
+                <label><input type="radio" name="q3" value="B" /> Relaxed and comfortable fits</label>
+                <label><input type="radio" name="q3" value="C" /> Slim and well-fitted clothes</label>
+                <label><input type="radio" name="q3" value="D" /> Clean and structured shapes</label>
+              </div>
+            </div>
+            <div class="question-card">
+              <h2>4. What would you wear on a casual day out?</h2>
+              <div class="option-list">
+                <label><input type="radio" name="q4" value="A" /> Hoodie, sneakers, and jeans</label>
+                <label><input type="radio" name="q4" value="B" /> Polo shirt, trousers, and loafers</label>
+                <label><input type="radio" name="q4" value="C" /> Baby tees, cargo pants, and accessories</label>
+                <label><input type="radio" name="q4" value="D" /> Plain shirt and simple pants</label>
+                <label><input type="radio" name="q4" value="E" /> T-shirt and jeans</label>
+              </div>
+            </div>
+            <div class="question-card">
+              <h2>5. Which fashion inspiration do you like the most?</h2>
+              <div class="option-list">
+                <label><input type="radio" name="q5" value="A" /> 2000s celebrities and vintage trends</label>
+                <label><input type="radio" name="q5" value="B" /> Luxury lifestyle and classic rich looks</label>
+                <label><input type="radio" name="q5" value="C" /> Street culture, sneakers, and urban outfits</label>
+                <label><input type="radio" name="q5" value="D" /> Clean Pinterest-style outfits</label>
+                <label><input type="radio" name="q5" value="E" /> Timeless and sophisticated fashion</label>
+              </div>
+            </div>
+            <div class="question-card">
+              <h2>6. How do you feel about accessories?</h2>
+              <div class="option-list">
+                <label><input type="radio" name="q6" value="A" /> I love necklaces, rings, sunglasses, and statement pieces</label>
+                <label><input type="radio" name="q6" value="B" /> I prefer classic accessories like watches and belts</label>
+                <label><input type="radio" name="q6" value="C" /> I like caps, chains, and sneakers</label>
+                <label><input type="radio" name="q6" value="D" /> I prefer little or no accessories</label>
+              </div>
+            </div>
+            <div class="question-card">
+              <h2>7. How do you want people to describe your style?</h2>
+              <div class="option-list">
+                <label><input type="radio" name="q7" value="A" /> Cool and confident</label>
+                <label><input type="radio" name="q7" value="B" /> Rich and classy</label>
+                <label><input type="radio" name="q7" value="C" /> Cute, trendy, and creative</label>
+                <label><input type="radio" name="q7" value="D" /> Elegant and mature</label>
+                <label><input type="radio" name="q7" value="E" /> Simple but attractive</label>
+                <label><input type="radio" name="q7" value="F" /> Relaxed and approachable</label>
+              </div>
+            </div>
+            <button class="primary-btn quiz-submit" type="button">Finish Quiz</button>
+          </form>
+        </section>
+      </main>
+    </div>
+
+    <div class="modal-backdrop quiz-modal" aria-hidden="true">
+      <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="quiz-modal-title">
+        <button class="modal-close quiz-close" type="button" aria-label="Close">×</button>
+        <h3 id="quiz-modal-title">Your result</h3>
+        <p id="quiz-result">You lean toward a refined, modern wardrobe with soft structure.</p>
+        <p class="try-question">Do you want to try your outfit?</p>
+        <div class="modal-actions">
+          <button class="primary-btn" type="button" data-action="ok">Try Outfit</button>
+          <button class="ghost-btn" type="button" data-action="cancel">Cancel</button>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="js/app.js"></script>
+  </body>
+</html>
