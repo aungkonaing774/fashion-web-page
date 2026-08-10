@@ -21,8 +21,12 @@ export function initAuth() {
     const user = loadFromStorage(STORAGE_KEYS.user, null);
     const guestGender = loadFromStorage(STORAGE_KEYS.guestGender, null);
     const gender = user?.gender || guestGender || 'Women';
+    const isSignedIn = Boolean(user);
     const genderInput = document.querySelector(`input[name="settings-gender"][value="${gender}"]`);
     if (genderInput) genderInput.checked = true;
+    document.querySelector('.auth-toggle')?.classList.toggle('hidden', isSignedIn);
+    document.querySelector('.auth-panels')?.classList.toggle('hidden', isSignedIn);
+    document.querySelector('.guest-row')?.classList.toggle('hidden', isSignedIn);
     if (accountStatus) {
       accountStatus.textContent = user?.name
         ? `Signed in as ${user.name}.`
