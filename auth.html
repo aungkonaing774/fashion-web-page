@@ -23,6 +23,7 @@
           <a href="style-finder.html">Style Finder</a>
           <a href="head-to-toe.html">Head to Toe</a>
           <a href="occasion-filter.html">Occasion Filter</a>
+          <a href="auth.html" aria-current="page">Settings</a>
         </nav>
       </header>
 
@@ -75,6 +76,23 @@
           <div class="guest-row">
             <button class="ghost-btn guest-open" type="button">Continue as Guest</button>
           </div>
+
+          <section class="account-settings" aria-labelledby="account-settings-title">
+            <div>
+              <p class="eyebrow">Account settings</p>
+              <h2 id="account-settings-title">Choose what you want to browse</h2>
+              <p id="account-status">You are browsing as a guest.</p>
+            </div>
+            <fieldset class="gender-group">
+              <legend>Clothing preference</legend>
+              <label><input type="radio" name="settings-gender" value="Men" /> Men</label>
+              <label><input type="radio" name="settings-gender" value="Women" /> Women</label>
+            </fieldset>
+            <div class="settings-actions">
+              <button class="primary-btn" id="save-gender" type="button">Save preference</button>
+              <button class="ghost-btn" id="logout-button" type="button">Log out</button>
+            </div>
+          </section>
         </section>
       </main>
     </div>

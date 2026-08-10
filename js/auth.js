@@ -13,6 +13,23 @@ export function initAuth() {
   const guestButton = document.querySelector('.guest-open');
   const guestModal = document.querySelector('.guest-modal');
   const guestClose = document.querySelector('.guest-close');
+  const accountStatus = document.getElementById('account-status');
+  const saveGenderButton = document.getElementById('save-gender');
+  const logoutButton = document.getElementById('logout-button');
+
+  function renderAccountSettings() {
+    const user = loadFromStorage(STORAGE_KEYS.user, null);
+    const guestGender = loadFromStorage(STORAGE_KEYS.guestGender, null);
+    const gender = user?.gender || guestGender || 'Women';
+    const genderInput = document.querySelector(`input[name="settings-gender"][value="${gender}"]`);
+    if (genderInput) genderInput.checked = true;
+    if (accountStatus) {
+      accountStatus.textContent = user?.name
+        ? `Signed in as ${user.name}.`
+        : 'You are browsing as a guest.';
+    }
+    if (logoutButton) logoutButton.textContent = user ? 'Log out' : 'Reset guest session';
+  }
 
   function setAuthMode(mode) {
     const isRegister = mode === 'register';
@@ -79,7 +96,24 @@ export function initAuth() {
     });
   }
 
+  saveGenderButton?.addEventListener('click', () => {
+    const selectedGender = document.querySelector('input[name="settings-gender"]:checked')?.value || 'Women';
+    const user = loadFromStorage(STORAGE_KEYS.user, null);
+    setGenderPreference(selectedGender, user ? 'user' : 'guest');
+    renderAccountSettings();
+    redirectTo('index.html');
+  });
+
+  logoutButton?.addEventListener('click', () => {
+    localStorage.removeItem(STORAGE_KEYS.user);
+    localStorage.removeItem(STORAGE_KEYS.guestGender);
+    localStorage.removeItem(STORAGE_KEYS.detectedStyle);
+    localStorage.removeItem(STORAGE_KEYS.selectedOccasion);
+    renderAccountSettings();
+  });
+
   setAuthMode('login');
+  renderAccountSettings();
 }
 
 export function initHome() {
